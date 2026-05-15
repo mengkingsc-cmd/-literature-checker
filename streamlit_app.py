@@ -689,20 +689,9 @@ def recommendation_result_text(response: str, compare_info=None):
 
 def render_sidebar():
     st.sidebar.header("API 设置")
-    configured_api_key = os.environ.get("VOLC_API_KEY", "")
-    if not configured_api_key:
-        try:
-            configured_api_key = st.secrets.get("VOLC_API_KEY", "")
-        except Exception:
-            configured_api_key = ""
-
-    if configured_api_key:
-        st.sidebar.success("已使用部署平台配置的 API Key")
-        api_key = configured_api_key
-    else:
-        api_key = st.sidebar.text_input("火山引擎 API Key", type="password")
-    model1 = st.sidebar.text_input("模型名称1 (Bot ID)", value="bot-20260318164833-t4dcf")
-    model2 = st.sidebar.text_input("模型名称2 (Bot ID)", value="bot-20260420194408-2k5dt")
+    api_key = st.sidebar.text_input("火山引擎 API Key", type="password")
+    model1 = st.sidebar.text_input("模型名称1 (Bot ID)")
+    model2 = st.sidebar.text_input("模型名称2 (Bot ID)")
     desired_ref_count = st.sidebar.number_input("所需文献条数", min_value=1, value=10, step=1)
     st.sidebar.caption(f"当前累计费用: {st.session_state.total_cost:.6f} 元")
     return api_key, model1.strip(), model2.strip(), int(desired_ref_count)
